@@ -45,15 +45,15 @@
 </head>
 <body class="antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- Navbar -->
+  <!-- Navbar (ใส่โลโก้เฉพาะมุมบนซ้าย) -->
   <nav class="glass-nav sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <!-- =================================================================
-             [โลโก้มุมซ้ายบน: แก้ชื่อไฟล์ได้ที่ src="logo.png"]
+             [โลโก้มุมบนซ้าย: แก้ชื่อไฟล์ได้ที่ src="logo.png"]
              ================================================================= -->
         <img src="logo.png"
-             alt="โลโก้ INVENTOR CLUB ชุมนุมนักประดิษฐ์"
+             alt="INVENTOR CLUB Logo"
              onerror="this.style.display='none'; document.getElementById('nav-logo-fallback').style.display='flex';"
              class="w-10 h-10 rounded-xl object-contain bg-white border border-slate-200 p-0.5 crisp-photo" />
         <div id="nav-logo-fallback" style="display:none;" class="w-10 h-10 rounded-xl bg-slate-900 text-yellow-400 font-bold items-center justify-center text-sm">
@@ -83,8 +83,8 @@
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-      <!-- Left: Auto + Touch/Drag Image Slider -->
-      <div class="lg:col-span-7 space-y-3">
+      <!-- Left: Auto + Touch/Drag Image Slider (เฉพาะภาพเสื้อ) -->
+      <div class="lg:col-span-7">
         <div class="relative bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
 
           <!-- Top Status & Controls -->
@@ -114,7 +114,7 @@
           </button>
 
           <!-- ===============================================================
-               [สไลด์ภาพนิ่ง: แก้ชื่อไฟล์รูป src="..." หรือเพิ่ม/ลดสไลด์ได้ที่นี่]
+               [สไลด์ภาพนิ่งเสื้อ: แก้ชื่อไฟล์รูป src="..." ได้ที่นี่]
                =============================================================== -->
           <div id="slider-track"
                class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar cursor-grab active:cursor-grabbing select-none">
@@ -124,9 +124,9 @@
               <img src="shirt-models.jpg"
                    alt="นายแบบและนางแบบสวมเสื้อโปโล INVENTOR ROBOTICS TEAM พร้อมตารางไซส์"
                    draggable="false"
-                   class="w-full max-h-[540px] object-contain rounded-2xl crisp-photo" />
+                   class="w-full max-h-[560px] object-contain rounded-2xl crisp-photo" />
               <div class="mt-3 text-center">
-                <span class="text-xs font-semibold text-slate-700">สไลด์ 1/3 • ภาพสวมใส่จริงและตารางขนาด (3O – 5XL)</span>
+                <span class="text-xs font-semibold text-slate-700">สไลด์ 1/2 • ภาพสวมใส่จริงและตารางขนาด (3O – 5XL)</span>
               </div>
             </div>
 
@@ -135,20 +135,9 @@
               <img src="shirt-mockup.jpg"
                    alt="แบบเสื้อโปโล INVENTOR ROBOTICS TEAM ด้านหน้าและด้านหลัง"
                    draggable="false"
-                   class="w-full max-h-[540px] object-contain rounded-2xl crisp-photo" />
+                   class="w-full max-h-[560px] object-contain rounded-2xl crisp-photo" />
               <div class="mt-3 text-center">
-                <span class="text-xs font-semibold text-slate-700">สไลด์ 2/3 • แบบเสื้อด้านหน้าและด้านหลัง</span>
-              </div>
-            </div>
-
-            <!-- สไลด์ 3: โลโก้ INVENTOR CLUB ชุมนุมนักประดิษฐ์ -->
-            <div class="slide-item min-w-full snap-center flex flex-col items-center justify-center bg-white p-6 sm:p-10">
-              <img src="logo.png"
-                   alt="โลโก้ INVENTOR CLUB ชุมนุมนักประดิษฐ์"
-                   draggable="false"
-                   class="w-full max-h-[460px] object-contain crisp-photo" />
-              <div class="mt-4 text-center">
-                <span class="text-xs font-semibold text-slate-700">สไลด์ 3/3 • โลโก้ประจำชุมนุมนักประดิษฐ์ (INVENTOR CLUB)</span>
+                <span class="text-xs font-semibold text-slate-700">สไลด์ 2/2 • แบบเสื้อด้านหน้าและด้านหลัง</span>
               </div>
             </div>
 
@@ -158,19 +147,6 @@
           <div id="slider-dots" class="pb-4 pt-1 flex items-center justify-center gap-2">
             <button type="button" onclick="goToSlide(0)" aria-label="สไลด์ 1" class="dot-btn w-6 h-2.5 rounded-full bg-blue-600 transition-all"></button>
             <button type="button" onclick="goToSlide(1)" aria-label="สไลด์ 2" class="dot-btn w-2.5 h-2.5 rounded-full bg-slate-300 transition-all"></button>
-            <button type="button" onclick="goToSlide(2)" aria-label="สไลด์ 3" class="dot-btn w-2.5 h-2.5 rounded-full bg-slate-300 transition-all"></button>
-          </div>
-        </div>
-
-        <!-- Logo Showcase Card under Slider -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 flex items-center gap-4 shadow-sm">
-          <img src="logo.png"
-               alt="โลโก้ INVENTOR CLUB"
-               class="w-16 h-16 rounded-xl object-contain bg-slate-50 border border-slate-200 p-1 shrink-0 crisp-photo" />
-          <div class="min-w-0">
-            <div class="text-xs font-semibold text-red-600 uppercase tracking-wide">OFFICIAL CLUB IDENTITY</div>
-            <div class="font-bold text-slate-900 text-sm sm:text-base truncate">INVENTOR CLUB • ชุมนุมนักประดิษฐ์</div>
-            <p class="text-xs text-slate-500 mt-0.5">ออกแบบมาสำหรับสมาชิกและผู้สนับสนุนทีมวิศวกรรมและหุ่นยนต์</p>
           </div>
         </div>
       </div>
