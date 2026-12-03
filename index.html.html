@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVENTOR CLUB | เสื้อโปโลชุมนุมนักประดิษฐ์ EN UBU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+    #canvas-container {
+      width: 100%;
+      height: 460px;
+      cursor: grab;
+      background: radial-gradient(circle at center, #ffffff 0%, #e2e8f0 100%);
+      border-radius: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Navbar -->
+  <nav class="glass-nav sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-yellow-400 font-bold flex items-center justify-center text-sm tracking-wider shadow-sm">
+          IC
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 tracking-tight block leading-none">INVENTOR CLUB</span>
+          <span class="text-[11px] text-slate-500 font-medium">ชุมนุมนักประดิษฐ์ • EN UBU</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#size-chart" class="hidden sm:inline-block text-sm font-medium text-slate-600 hover:text-blue-600 transition">ตารางไซส์</a>
+        <a href="https://forms.gle/2NQu1hk1gwetAWUc7" target="_blank" rel="noopener noreferrer"
+           class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-full shadow-sm transition flex items-center gap-1.5">
+          <span>สั่งซื้อเสื้อ</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Hero & 3D Viewer -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      
+      <!-- Left: 3D Interactive Polo Model -->
+      <div class="lg:col-span-7">
+        <div id="canvas-container" class="shadow-inner border border-slate-200/80">
+          <!-- Badge -->
+          <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full text-xs font-medium text-slate-700 shadow-sm flex items-center gap-2 pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            โมเดล 3D • คลิกค้างเพื่อหมุนดู 360°
+          </div>
+
+          <!-- Quick Camera Controls -->
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/90 backdrop-blur p-1.5 rounded-full shadow-md border border-slate-200/60">
+            <button onclick="setView('front')" class="px-3 py-1 rounded-full text-xs font-medium text-slate-700 hover:bg-slate-900 hover:text-white transition">ด้านหน้า</button>
+            <button onclick="setView('back')" class="px-3 py-1 rounded-full text-xs font-medium text-slate-700 hover:bg-slate-900 hover:text-white transition">ด้านหลัง</button>
+            <button onclick="setView('side')" class="px-3 py-1 rounded-full text-xs font-medium text-slate-700 hover:bg-slate-900 hover:text-white transition">ด้านข้าง</button>
+            <button id="auto-rotate-btn" onclick="toggleAutoRotate()" class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-600 hover:bg-blue-100 transition">หมุนอัตโนมัติ: เปิด</button>
+          </div>
+        </div>
+        <p class="text-center text-xs text-slate-400 mt-2.5">
+          *ใช้เมาส์ลากหรือใช้นิ้วเลื่อนบนหน้าจอเพื่อหมุนดูรายละเอียดปก แขนเสื้อ และลวดลายด้านหลัง
+        </p>
+      </div>
+
+      <!-- Right: Product Info & CTA -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold tracking-wide">
+            OFFICIAL TEAM JERSEY
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+            เสื้อโปโลชุมนุมนักประดิษฐ์<br/>
+            <span class="text-blue-600">INVENTOR ROBOTICS TEAM</span>
+          </h1>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            ดีไซน์โทนขาว-ดำสุดคลีน คอปกสีดำตัดขอบขาว โดดเด่นด้วยกราฟิกเรขาคณิตด้านข้างลำตัว พร้อมโลโก้ EN UBU และ UBU GANGRAO ระบายอากาศได้ดี ใส่สบายทั้งวันซ้อมและวันแข่งขัน
+          </p>
+        </div>
+
+        <!-- Highlights -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-sm">
+            <div class="text-xs text-slate-400">เนื้อผ้า</div>
+            <div class="font-semibold text-slate-800 text-sm mt-0.5">ผ้ากีฬาไมโครโพลีเอสเตอร์</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-sm">
+            <div class="text-xs text-slate-400">ไซส์ที่เปิดจอง</div>
+            <div class="font-semibold text-slate-800 text-sm mt-0.5">3O – 5XL (รอบอก 30"–50")</div>
+          </div>
+        </div>
+
+        <!-- Quick Size Selector Preview (for convenience before clicking form) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">เช็กไซส์ของคุณก่อนสั่งซื้อ</span>
+            <a href="#size-chart" class="text-xs text-blue-600 hover:underline">ดูตารางขนาดละเอียด ↓</a>
+          </div>
+          <div id="quick-size-pills" class="flex flex-wrap gap-1.5">
+            <!-- Generated via JS -->
+          </div>
+          <p id="selected-size-info" class="text-xs text-slate-500 h-4">คลิกเลือกไซส์ด้านบนเพื่อดูขนาดรอบอกและความยาว</p>
+        </div>
+
+        <!-- Primary Order Button -->
+        <div class="pt-2 space-y-3">
+          <a href="https://forms.gle/2NQu1hk1gwetAWUc7" target="_blank" rel="noopener noreferrer"
+             class="w-full py-4 px-6 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white font-semibold text-base shadow-lg shadow-slate-900/10 hover:shadow-blue-600/20 transition-all duration-200 flex items-center justify-center gap-2.5 group">
+            <span>กดสั่งซื้อผ่าน Google Forms</span>
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </a>
+          <p class="text-center text-xs text-slate-400">
+            ระบบจะเปิดหน้าต่างแบบฟอร์มสั่งซื้ออย่างเป็นทางการของชุมนุม
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Size Chart Section -->
+    <section id="size-chart" class="mt-16 sm:mt-24 pt-8 border-t border-slate-200">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl font-bold text-slate-900">ตารางขนาดเสื้อ (Size Chart)</h2>
+          <p class="text-sm text-slate-500 mt-1">หน่วยวัดเป็นนิ้ว (Inches) แนะนำให้เผื่อไซส์ 1–2 นิ้วเพื่อความสบายในการสวมใส่</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-white text-sm">
+                  <th class="py-3.5 px-4 font-semibold text-left sticky left-0 bg-slate-900">SIZE</th>
+                  <th class="py-3.5 px-3 font-medium">3O</th>
+                  <th class="py-3.5 px-3 font-medium">3S</th>
+                  <th class="py-3.5 px-3 font-medium">SS</th>
+                  <th class="py-3.5 px-3 font-medium">S</th>
+                  <th class="py-3.5 px-3 font-medium">M</th>
+                  <th class="py-3.5 px-3 font-medium">L</th>
+                  <th class="py-3.5 px-3 font-medium">XL</th>
+                  <th class="py-3.5 px-3 font-medium">2XL</th>
+                  <th class="py-3.5 px-3 font-medium">3XL</th>
+                  <th class="py-3.5 px-3 font-medium">4XL</th>
+                  <th class="py-3.5 px-3 font-medium">5XL</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-4 font-semibold text-slate-900 text-left sticky left-0 bg-white">รอบอก (นิ้ว)</td>
+                  <td class="py-3.5 px-3">30</td>
+                  <td class="py-3.5 px-3">32</td>
+                  <td class="py-3.5 px-3">34</td>
+                  <td class="py-3.5 px-3">36</td>
+                  <td class="py-3.5 px-3">38</td>
+                  <td class="py-3.5 px-3">40</td>
+                  <td class="py-3.5 px-3">42</td>
+                  <td class="py-3.5 px-3">44</td>
+                  <td class="py-3.5 px-3">46</td>
+                  <td class="py-3.5 px-3">48</td>
+                  <td class="py-3.5 px-3">50</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-4 font-semibold text-slate-900 text-left sticky left-0 bg-white">ความยาว (นิ้ว)</td>
+                  <td class="py-3.5 px-3">22</td>
+                  <td class="py-3.5 px-3">24</td>
+                  <td class="py-3.5 px-3">25</td>
+                  <td class="py-3.5 px-3">26</td>
+                  <td class="py-3.5 px-3">27</td>
+                  <td class="py-3.5 px-3">28</td>
+                  <td class="py-3.5 px-3">29</td>
+                  <td class="py-3.5 px-3">30</td>
+                  <td class="py-3.5 px-3">31</td>
+                  <td class="py-3.5 px-3">32</td>
+                  <td class="py-3.5 px-3">33</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="mt-10 text-center">
+          <a href="https://forms.gle/2NQu1hk1gwetAWUc7" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3.5 rounded-full shadow-md transition">
+            <span>กรอกฟอร์มสั่งซื้อเสื้อตอนนี้</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-slate-200 bg-white py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="font-medium text-slate-700">
+        INVENTOR CLUB — ชุมนุมนักประดิษฐ์ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยอุบลราชธานี (EN UBU)
+      </div>
+      <div>
+        Dream • Innovate • Build Together
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Size Pills & 3D Polo Script -->
+  <script>
+    // 1. Size Chart Interactive Pills
+    const sizes = [
+      { label: '3O', chest: 30, length: 22 },
+      { label: '3S', chest: 32, length: 24 },
+      { label: 'SS', chest: 34, length: 25 },
+      { label: 'S',  chest: 36, length: 26 },
+      { label: 'M',  chest: 38, length: 27 },
+      { label: 'L',  chest: 40, length: 28 },
+      { label: 'XL', chest: 42, length: 29 },
+      { label: '2XL', chest: 44, length: 30 },
+      { label: '3XL', chest: 46, length: 31 },
+      { label: '4XL', chest: 48, length: 32 },
+      { label: '5XL', chest: 50, length: 33 },
+    ];
+
+    const pillsContainer = document.getElementById('quick-size-pills');
+    const sizeInfoText = document.getElementById('selected-size-info');
+
+    sizes.forEach(s => {
+      const btn = document.createElement('button');
+      btn.textContent = s.label;
+      btn.className = 'px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-blue-500 hover:text-blue-600 transition focus:outline-none';
+      btn.onclick = () => {
+        document.querySelectorAll('#quick-size-pills button').forEach(b => {
+          b.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+          b.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+        });
+        btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+        btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+        sizeInfoText.innerHTML = `ไซส์ <strong>${s.label}</strong> : รอบอก <strong>${s.chest} นิ้ว</strong> / ความยาว <strong>${s.length} นิ้ว</strong>`;
+      };
+      pillsContainer.appendChild(btn);
+    });
+
+    // 2. Three.js Procedural 3D Polo Shirt matching Inventor Club Design
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(0, 0.2, 4.4);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.enablePan = false;
+    controls.minDistance = 2.6;
+    controls.maxDistance = 6.5;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.8;
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.78);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.65);
+    dirLight.position.set(3, 5, 4);
+    scene.add(dirLight);
+
+    const backLight = new THREE.DirectionalLight(0xe2e8f0, 0.45);
+    backLight.position.set(-3, 3, -4);
+    scene.add(backLight);
+
+    // Generate Shirt Texture via HTML5 Canvas (Front, Back, Side Geometric Stripes, Logos)
+    function createShirtTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 2048;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+
+      // White fabric base
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle fabric weave pattern
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.015)';
+      for (let y = 0; y < canvas.height; y += 4) {
+        ctx.fillRect(0, y, canvas.width, 1);
+      }
+
+      // Note on Cylinder UV mapping:
+      // u = 0.25 is Front (+Z), u = 0.75 is Back (-Z), u = 0.0 / 0.5 are Left/Right Sides
+      const frontX = canvas.width * 0.25;
+      const backX = canvas.width * 0.75;
+      const leftSideX = canvas.width * 0.5;
+      const rightSideX1 = 0;
+      const rightSideX2 = canvas.width;
+
+      // Side Geometric Black & Grey Stripes (matching the shirt design)
+      function drawSideGraphics(centerX) {
+        ctx.save();
+        ctx.translate(centerX, 620);
+
+        // Grey diagonal bars
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath();
+        ctx.moveTo(-110, -180);
+        ctx.lineTo(-40, -100);
+        ctx.lineTo(-40, 380);
+        ctx.lineTo(-110, 300);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(40, -100);
+        ctx.lineTo(110, -180);
+        ctx.lineTo(110, 300);
+        ctx.lineTo(40, 380);
+        ctx.closePath();
+        ctx.fill();
+
+        // Sharp black accent polygons
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.moveTo(-65, -80);
+        ctx.lineTo(-15, -20);
+        ctx.lineTo(-15, 160);
+        ctx.lineTo(-65, 100);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(15, -20);
+        ctx.lineTo(65, -80);
+        ctx.lineTo(65, 100);
+        ctx.lineTo(15, 160);
+        ctx.closePath();
+        ctx.fill();
+
+        // Lower hem diagonal black stripes
+        ctx.beginPath();
+        ctx.moveTo(-140, 220);
+        ctx.lineTo(-20, 380);
+        ctx.lineTo(-65, 380);
+        ctx.lineTo(-165, 250);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(140, 220);
+        ctx.lineTo(20, 380);
+        ctx.lineTo(65, 380);
+        ctx.lineTo(165, 250);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      drawSideGraphics(leftSideX);
+      drawSideGraphics(rightSideX1);
+      drawSideGraphics(rightSideX2);
+
+      // Shoulder Black & White Stripes (Top edge)
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, 28);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 28, canvas.width, 8);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 36, canvas.width, 10);
+
+      // FRONT GRAPHICS (center at frontX = 512)
+      // Polo Placket (Buttons area)
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(frontX - 24, 40, 48, 230);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(frontX - 24, 40, 48, 230);
+
+      // Buttons
+      [110, 175, 240].forEach(by => {
+        ctx.beginPath();
+        ctx.arc(frontX, by, 9, 0, Math.PI * 2);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fill();
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // Right Chest: EN UBU Logo
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 24px Prompt, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('⚙ EN', frontX - 185, 250);
+      ctx.font = '600 20px Prompt, sans-serif';
+      ctx.fillText('   UBU', frontX - 185, 272);
+
+      // Left Chest: ALUMNI / CLUB text
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 18px Prompt, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('INVENTOR CLUB', frontX + 195, 260);
+
+      // Center Chest: INVENTOR ROBOTICS TEAM
+      ctx.textAlign = 'center';
+      ctx.font = 'italic 800 54px Prompt, sans-serif';
+      // Blue "IN" + Black "VENTOR"
+      const fullTitle = 'INVENTOR';
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillText('IN', frontX - 122, 430);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('VENTOR', frontX + 34, 430);
+
+      ctx.font = '600 18px Prompt, sans-serif';
+      ctx.fillStyle = '#475569';
+      ctx.fillText('R O B O T I C S   T E A M', frontX, 462);
+
+      // BACK GRAPHICS (center at backX = 1536)
+      ctx.textAlign = 'center';
+      ctx.font = '600 18px Prompt, sans-serif';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('⚙ EN UBU  |  ENGINEER', backX, 240);
+
+      ctx.font = 'italic 800 62px Prompt, sans-serif';
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillText('IN', backX - 140, 315);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('VENTOR', backX + 38, 315);
+
+      ctx.font = '600 20px Prompt, sans-serif';
+      ctx.fillStyle = '#475569';
+      ctx.fillText('R O B O T I C S   T E A M', backX, 352);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.anisotropy = 8;
+      return texture;
+    }
+
+    // Create Sleeve Texture
+    function createSleeveTexture(labelText, isBlueAccent) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Black & Grey Cuff Trim at bottom of sleeve
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(0, 415, 512, 22);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 437, 512, 32);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 469, 512, 10);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 479, 512, 33);
+
+      // Sleeve Sponsor / Team Text
+      ctx.save();
+      ctx.translate(256, 280);
+      ctx.fillStyle = isBlueAccent ? '#1d4ed8' : '#0f172a';
+      ctx.font = 'bold 34px Prompt, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(labelText, 0, 0);
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 22px Prompt, sans-serif';
+      ctx.fillText('EN UBU', 0, 36);
+      ctx.restore();
+
+      return new THREE.CanvasTexture(canvas);
+    }
+
+    const shirtGroup = new THREE.Group();
+
+    // 1. Torso Mesh (Sculpted athletic polo cut)
+    const torsoGeo = new THREE.CylinderGeometry(0.68, 0.64, 1.85, 64, 32, false);
+    const pos = torsoGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      let x = pos.getX(i);
+      let y = pos.getY(i);
+      let z = pos.getZ(i);
+
+      // Flatten front-to-back like a real human torso
+      z *= 0.62;
+
+      // Taper waist slightly and widen shoulders
+      const normalizedY = (y + 0.925) / 1.85; // 0 at bottom, 1 at top
+      const chestCurve = 1 + 0.12 * Math.sin(normalizedY * Math.PI * 0.85);
+      x *= chestCurve;
+
+      // Round off shoulders at top
+      if (normalizedY > 0.88) {
+        const shoulderFactor = (normalizedY - 0.88) / 0.12;
+        y -= Math.pow(Math.abs(x) / 0.76, 2) * 0.18 * shoulderFactor;
+      }
+
+      pos.setXYZ(i, x, y, z);
+    }
+    torsoGeo.computeVertexNormals();
+
+    const torsoMat = new THREE.MeshStandardMaterial({
+      map: createShirtTexture(),
+      roughness: 0.65,
+      metalness: 0.05
+    });
+    const torsoMesh = new THREE.Mesh(torsoGeo, torsoMat);
+    shirtGroup.add(torsoMesh);
+
+    // 2. Black Polo Collar with White Trim
+    const collarGeo = new THREE.CylinderGeometry(0.28, 0.34, 0.22, 48, 1, true, Math.PI * 0.12, Math.PI * 1.76);
+    const collarMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      roughness: 0.7,
+      side: THREE.DoubleSide
+    });
+    const collarMesh = new THREE.Mesh(collarGeo, collarMat);
+    collarMesh.position.set(0, 0.94, -0.02);
+    collarMesh.rotation.y = Math.PI;
+    collarMesh.rotation.x = 0.15;
+    shirtGroup.add(collarMesh);
+
+    // Inner Collar Neckband
+    const neckGeo = new THREE.CylinderGeometry(0.26, 0.27, 0.12, 32);
+    const neckMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
+    const neckMesh = new THREE.Mesh(neckGeo, neckMat);
+    neckMesh.position.set(0, 0.90, -0.01);
+    shirtGroup.add(neckMesh);
+
+    // 3. Left & Right Sleeves
+    const sleeveGeo = new THREE.CylinderGeometry(0.27, 0.22, 0.68, 32, 1, false);
+    const sPos = sleeveGeo.attributes.position;
+    for (let i = 0; i < sPos.count; i++) {
+      sPos.setZ(i, sPos.getZ(i) * 0.85);
+    }
+    sleeveGeo.computeVertexNormals();
+
+    const leftSleeveMat = new THREE.MeshStandardMaterial({
+      map: createSleeveTexture('UBU ACADEMY', true),
+      roughness: 0.65
+    });
+    const leftSleeve = new THREE.Mesh(sleeveGeo, leftSleeveMat);
+    leftSleeve.position.set(0.84, 0.56, 0);
+    leftSleeve.rotation.z = 0.62;
+    shirtGroup.add(leftSleeve);
+
+    const rightSleeveMat = new THREE.MeshStandardMaterial({
+      map: createSleeveTexture('UBU GANGRAO', false),
+      roughness: 0.65
+    });
+    const rightSleeve = new THREE.Mesh(sleeveGeo, rightSleeveMat);
+    rightSleeve.position.set(-0.84, 0.56, 0);
+    rightSleeve.rotation.z = -0.62;
+    shirtGroup.add(rightSleeve);
+
+    shirtGroup.position.y = -0.05;
+    scene.add(shirtGroup);
+
+    // Camera View Helpers
+    let targetRotationY = 0;
+    let isTransitioning = false;
+
+    window.setView = function(view) {
+      controls.autoRotate = false;
+      updateAutoRotateBtn();
+      camera.position.set(0, 0.2, 4.4);
+      controls.target.set(0, 0, 0);
+      if (view === 'front') targetRotationY = 0;
+      if (view === 'back') targetRotationY = Math.PI;
+      if (view === 'side') targetRotationY = Math.PI / 2;
+      isTransitioning = true;
+    };
+
+    window.toggleAutoRotate = function() {
+      controls.autoRotate = !controls.autoRotate;
+      isTransitioning = false;
+      updateAutoRotateBtn();
+    };
+
+    function updateAutoRotateBtn() {
+      const btn = document.getElementById('auto-rotate-btn');
+      if (controls.autoRotate) {
+        btn.textContent = 'หมุนอัตโนมัติ: เปิด';
+        btn.className = 'px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-600 hover:bg-blue-100 transition';
+      } else {
+        btn.textContent = 'หมุนอัตโนมัติ: ปิด';
+        btn.className = 'px-3 py-1 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-200 transition';
+      }
+    }
+
+    // Stop auto-rotate when user grabs the model
+    controls.addEventListener('start', () => {
+      isTransitioning = false;
+      if (controls.autoRotate) {
+        controls.autoRotate = false;
+        updateAutoRotateBtn();
+      }
+    });
+
+    // Animation Loop
+    function animate() {
+      requestAnimationFrame(animate);
+      if (isTransitioning) {
+        shirtGroup.rotation.y += (targetRotationY - shirtGroup.rotation.y) * 0.1;
+        if (Math.abs(targetRotationY - shirtGroup.rotation.y) < 0.01) {
+          shirtGroup.rotation.y = targetRotationY;
+          isTransitioning = false;
+        }
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Responsive Resize
+    window.addEventListener('resize', () => {
+      if (!container) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+  </script>
+</body>
+</html>
